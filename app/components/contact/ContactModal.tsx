@@ -1,15 +1,18 @@
 "use client";
 
+// @ts-ignore: no declaration file for module
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
 
 const ContactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
   email: z.string().email("Please enter a valid email."),
   message: z.string().min(10, "Message must be at least 10 characters."),
 });
+
+type ContactForm = z.infer<typeof ContactSchema>;
 
 export default function ContactModal({
   open,
@@ -23,11 +26,11 @@ export default function ContactModal({
     handleSubmit,
     formState: { errors, isSubmitting },
     reset,
-  } = useForm({
+  } = useForm<ContactForm>({
     resolver: zodResolver(ContactSchema),
   });
 
-  async function onSubmit(data: z.infer<typeof ContactSchema>) {
+  async function onSubmit(data: ContactForm) {
     const res = await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -59,13 +62,18 @@ export default function ContactModal({
 
   return (
     <div
-  className="fixed inset-0 z-[999] bg-black/40 backdrop-blur-sm flex items-start justify-center p-4 pointer-events-auto"
-  onClick={() => setOpen(false)}
->
+      className="fixed inset-0 z-[999] bg-black/40 backdrop-blur-sm flex items-start justify-center p-4"
+      onClick={() => setOpen(false)}
+    >
       <div
-    className="relative pointer-events-auto overflow-y-auto w-[95vw] md:w-[90vw] max-w-5xl max-h-[85vh] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl overflow-hidden animate-fadeIn animate-fadeOut"
-    onClick={(e) => e.stopPropagation()}
-  >
+        className="
+          relative overflow-y-auto pointer-events-auto
+          w-[95vw] md:w-[90vw] max-w-5xl max-h-[85vh]
+          bg-white dark:bg-slate-900 rounded-2xl shadow-2xl
+          animate-fadeIn
+        "
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Close Button */}
         <button
           onClick={() => setOpen(false)}
@@ -129,6 +137,7 @@ export default function ContactModal({
           >
             <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
 
+              {/* NAME */}
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
                   Name
@@ -147,6 +156,7 @@ export default function ContactModal({
                 )}
               </div>
 
+              {/* EMAIL */}
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
                   Email
@@ -165,6 +175,7 @@ export default function ContactModal({
                 )}
               </div>
 
+              {/* MESSAGE */}
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
                   Message
@@ -184,6 +195,7 @@ export default function ContactModal({
                 )}
               </div>
 
+              {/* SUBMIT */}
               <button
                 type="submit"
                 disabled={isSubmitting}

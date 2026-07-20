@@ -1,6 +1,7 @@
 // @ts-ignore
 import './globals.css';
 import type { Metadata } from 'next';
+import { DarkModeProvider } from "./providers/DarkModeProvider";
 
 export const metadata: Metadata = {
   title: 'Fabian Robinson',
@@ -14,7 +15,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className="dark">
       <body>
-        {children}
+        <DarkModeProvider>
+          {children}
+        </DarkModeProvider>
       </body>
       
     </html>

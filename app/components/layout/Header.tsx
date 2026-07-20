@@ -1,22 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { useDarkMode } from "../hooks/useDarkMode";
+import { useDarkMode } from "@/app/providers/DarkModeProvider"; // <-- correct path
 import { useState } from "react";
 
 interface HeaderProps {
   setOpen: (value: boolean) => void;
-  isDark: boolean;
-  toggleDarkMode: () => void;
 }
 
-export default function Header({
-  setOpen,
-  isDark,
-  toggleDarkMode,
-}: HeaderProps) {
+export default function Header({ setOpen }: HeaderProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
 
-    const [menuOpen, setMenuOpen] = useState(false);
+  // GLOBAL THEME STATE — the only source of truth
+  const { darkMode, toggleDarkMode } = useDarkMode();
 
   return (
     <header className="sticky top-0 z-50 w-full h-[80px] border-b dark:bg-slate-900/80 backdrop-blur-lg shadow-lg">
@@ -75,7 +71,7 @@ export default function Header({
             onClick={toggleDarkMode}
             className="rounded-lg bg-slate-600 dark:bg-slate-700 px-3 py-2 transition-colors items-center"
           >
-            {isDark ? "☀️" : "🌙"}
+            {darkMode ? "☀️" : "🌙"}
           </button>
 
           {/* Mobile Hamburger */}

@@ -1,29 +1,30 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 import Header from "@/app/components/layout/Header"; 
 import Hero from "@/app/components/hero/Hero";
 import Gallery from "@/app/components/gallery/Gallery";
-import Skills  from "@/app/components/about/Skills";
+import Skills from "@/app/components/about/Skills";
 import ProjectsSection from "@/app/components/projects/ProjectsSection";
 import Footer from "@/app/components/layout/Footer";
 import ContactModal from "@/app/components/contact/ContactModal";
 
+import { useDarkMode } from "@/app/providers/DarkModeProvider";
+
 export default function Home() {
-  const [darkMode, setDarkMode] = useState(false);
   const [open, setOpen] = useState(false);
+
+  // GLOBAL THEME — the only source of truth
+  const { darkMode } = useDarkMode();
 
   return (
     <div className={darkMode ? "dark" : ""}>
       <main className="dark:bg-slate-950 transition-colors duration-300">
 
-        <Header
-          isDark={darkMode}
-          toggleDarkMode={() => setDarkMode(!darkMode)}
-          setOpen={setOpen}
-        />
+        {/* Header now ONLY needs setOpen */}
+        <Header setOpen={setOpen} />
 
         <ContactModal open={open} setOpen={setOpen} />
 
@@ -45,7 +46,6 @@ export default function Home() {
       >
         <img src="/icons/email.svg" alt="Email" className="h-6 w-6" />
       </button>
-
     </div>
   );
 }
