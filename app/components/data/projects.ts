@@ -45,7 +45,7 @@ export const projects = [
     title: "Library-project",
     img: "/assets/library2.png",
     description: "A modular, production‑style e‑commerce build featuring dynamic routing, real‑time product sorting, and a fully engineered cart system wrapped in a crisp, responsive UI.",
-    github: "https://github.com/FabianR650/library-project",
-    demo: "https://library-project.com"
+    github: "https://github.com/FabianR650/library-react-tutorial",
+    demo: "https://fabianr650.github.io/library-react-tutorial/"
   },
 ];
