@@ -63,7 +63,7 @@ export default function Footer() {
         </a>
 
         <a
-          href="/Resume/Fabian_Robinson_Resume.pdf"
+          href="/Resume/Fabian-Robinson-Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
           className="

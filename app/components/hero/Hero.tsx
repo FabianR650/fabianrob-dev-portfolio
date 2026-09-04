@@ -75,7 +75,7 @@ export default function Hero() {
                 text-slate-700 dark:text-slate-300
               "
             >
-              I’m a <span className="text-cyan-500 dark:text-cyan-500 font-bold"> full-stacksoftware engineer</span> who turns ideas
+              I’m a <span className="text-cyan-500 dark:text-cyan-500 font-bold"> full-stack software engineer</span> who turns ideas
               into clean, engaging digital experiences. I build modern, intuitive interfaces and take
               pride in crafting thoughtful, polished web applications. I’m always refining my skills
               and pushing my work forward. Here’s a closer look at what{' '}
@@ -104,7 +104,7 @@ export default function Hero() {
               </div>
 
               <div className="p-2 rounded-full bg-cyan-500 shadow">
-                <a href="/Resume/Fabian_Robinson_Resume.pdf" target="_blank" rel="noopener noreferrer">
+                <a href="/Resume/Fabian-Robinson-Resume.pdf" target="_blank" rel="noopener noreferrer">
                   <img src="/icons/pdf.svg" alt="Resume" className="h-6 w-6" />
                 </a>
               </div>
