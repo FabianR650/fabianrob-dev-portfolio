@@ -104,7 +104,7 @@ export default function ContactModal({
             </h2>
 
             <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-lg mb-6">
-              I'm Fabian, a frontend engineer based in Virginia.
+              I'm Fabian, a full-stack engineer based in Virginia.
               I build modern, clinical, recruiter‑ready web experiences with premium UI and animation fidelity.
               If you’d like to collaborate, discuss opportunities, or just say hello — I’d love to hear from you.
             </p>
