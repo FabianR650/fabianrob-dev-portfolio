@@ -1,26 +1,40 @@
 const skills = {
   frontend: [
-    "HTML",
-    "CSS",
-    "JavaScript",
+    "HTML5",
+    "CSS3",
+    "JavaScript ES6+",
     "TypeScript",
-    "React",
-    "Next.js",
+    "React.js",
+    "Next.js (App Router)",
     "Redux",
     "Tailwind CSS",
+    "Framer Motion",
+    "Styled Components",
+    "Material UI",
   ],
 
   backend: [
     "Node.js",
-    "Firebase",
+    "Express.js",
+    "Firebase (Auth, Firestore, Hosting)",
     "REST APIs",
+    "Supabase (PostgreSQL, Auth, Storage)",
+    "MongoDB",
+    "REST API Development",
+    "Custom Node HTTP Servers"
   ],
 
   tools: [
-    "Git",
-    "GitHub",
+    "Git&GitHub",
     "VS Code",
     "Figma",
+    "Vercel",
+    "Netlify",
+    "Azure Web Services",
+    "GitHub Actions",
+    "BitBucket Pipelines",
+    "Webpack / Vite",
+    "dotenv",
   ],
 };
 
